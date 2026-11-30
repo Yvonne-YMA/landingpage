@@ -198,9 +198,10 @@ const OPENED_KEY = 'yma-universe-opened';
 let opened = [];
 try { opened = JSON.parse(localStorage.getItem(OPENED_KEY) || '[]'); } catch (e) {}
 
-/* Heutiges Datum (Testmodus: ?tag=5 simuliert den 5. Dezember) */
+/* Heutiges Datum (Testmodus nur in der Vorschau: ?tag=5 simuliert den 5. Dezember) */
+const TESTMODUS = /*TESTMODUS*/false;
 function today() {
-  const t = new URLSearchParams(location.search).get('tag');
+  const t = TESTMODUS ? new URLSearchParams(location.search).get('tag') : null;
   if (t) return { month: 11, day: Math.max(0, Math.min(31, parseInt(t, 10) || 0)) };
   const d = new Date();
   return { month: d.getMonth(), day: d.getDate() };
@@ -208,7 +209,7 @@ function today() {
 function unlockedUpTo() {
   const t = today();
   if (t.month === 11) return t.day === 0 ? 0 : Math.min(24, t.day);
-  if (t.month <= 10 && !new URLSearchParams(location.search).get('tag') && new Date().getFullYear() > 2026) return 24; // ab Januar: alle bleiben offen
+  if (t.month <= 10 && !(TESTMODUS && new URLSearchParams(location.search).get('tag')) && new Date().getFullYear() > 2026) return 24; // ab Januar: alle bleiben offen
   return 0;                         // vor Dezember
 }
 

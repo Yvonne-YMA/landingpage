@@ -32,7 +32,8 @@ for(const [i,s] of sterne.entries()){
   s.foto="data:image/jpeg;base64,"+b.toString("base64");
 }
 if(kb) console.log("Fotos eingebettet: "+Math.round(kb)+" KB");
-fs.writeFileSync(tmp+"/index.html", html.replace("/*INHALTE*/[]", JSON.stringify(data).replace(/</g,"\\u003c")));
+const html2 = process.env.TESTMODUS==="1" ? html.replace("/*TESTMODUS*/false","true") : html;
+fs.writeFileSync(tmp+"/index.html", html2.replace("/*INHALTE*/[]", JSON.stringify(data).replace(/</g,"\\u003c")));
 ' "$INHALTE" "$TMP" "$IM"
 npx --yes staticrypt@3.5.4 "$TMP/index.html" \
   -c .staticrypt.json -d "$TMP/out" --short --remember 90 \
