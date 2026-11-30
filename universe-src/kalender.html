@@ -255,7 +255,7 @@ function render() {
     max === 0 ? 'Am 1. Dezember 2026<br class="br-m"> leuchtet Dein erster Stern auf.'
     : max >= 24 ? 'Nun leuchten alle 24 Sterne für Dich.'
     : 'Heute leuchtet Stern ' + max + ' für Dich.';
-  const weiter = TOUCH ? 'Im Stern wischst Du nach oben, um weiterzulesen.' : 'Im Stern scrollst Du nach unten, um weiterzulesen.';
+  const weiter = 'Im geöffneten Stern kannst Du scrollen, um alles zu lesen.';
   $('#legend').innerHTML =
     max === 0 ? ''
     : (max >= 24 ? (TOUCH ? 'Tippe' : 'Klicke') + ' Deine Sterne gern immer wieder an.'
