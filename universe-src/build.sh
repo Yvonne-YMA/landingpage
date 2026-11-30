@@ -46,6 +46,21 @@ npx --yes staticrypt@3.5.4 "$TMP/index.html" \
   --template-error "Das Passwort stimmt leider nicht." \
   --template-toggle-show "Passwort anzeigen" --template-toggle-hide "Passwort verbergen" \
   --template-color-primary "#db5a90" --template-color-secondary "#141f3d"
+# Optional: zweites Passwort (z. B. für Freundinnen oder Presse). Beide öffnen denselben Kalender.
+if [ -n "${STATICRYPT_PASSWORD_2:-}" ]; then
+  STATICRYPT_PASSWORD="$STATICRYPT_PASSWORD_2" npx --yes staticrypt@3.5.4 "$TMP/index.html" \
+    -c .staticrypt.json -d "$TMP/out2" --short --remember 90 -t passwort-vorlage.html >/dev/null
+  node -e '
+const fs=require("fs"); const [a,b]=process.argv.slice(1);
+let A=fs.readFileSync(a,"utf8"); const B=fs.readFileSync(b,"utf8");
+const re=/"staticryptEncryptedMsgUniqueVariableName":"([0-9a-f]+)"/;
+const m2=B.match(re); if(!m2) throw new Error("Zweite Verschlüsselung nicht gefunden");
+const call="const result = await decode(\n            staticryptEncryptedMsgUniqueVariableName,\n            hashedPassword,\n            staticryptSaltUniqueVariableName\n        );";
+if(A.split(call).length!==2) throw new Error("Entschlüsselung im Template nicht gefunden");
+A=A.replace(call, call.replace("const result","let result")+"\n        if (!result.success) { result = await decode(\""+m2[1]+"\", hashedPassword, staticryptSaltUniqueVariableName); }");
+fs.writeFileSync(a,A); console.log("Zweites Passwort eingebaut");
+' "$TMP/out/index.html" "$TMP/out2/index.html"
+fi
 mkdir -p ../public/universe
 cp "$TMP/out/index.html" ../public/universe/index.html
 rm -rf "$TMP"
