@@ -97,6 +97,8 @@
   .card .content.gruss p{font-size:clamp(.68rem,2.75vw,.88rem);}
   .card .impuls{margin-top:.5em;font-size:clamp(.74rem,3vw,.88rem);line-height:1.5;color:#2c6f6c;}
   .card .impuls b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px;}
+  .card .impuls b .fdstar{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;}
+  .card .content strong{font-weight:600;}
   .zoom{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,30,.92);cursor:zoom-out;}
   .zoom.show{display:flex;animation:fade .25s ease;}
   .zoom img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
@@ -255,6 +257,7 @@ function render() {
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function md(s) { return esc(s).replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>'); }
 
 function head(n) { return '<p class="day">' + String(n).padStart(2, '0') + '.12.</p>'; }
 function openStar(n, available) {
@@ -267,8 +270,8 @@ function openStar(n, available) {
     const fuer = c.fuerDich || c.impuls;
     body.innerHTML = head(n) + '<h2 id="dlgTitle">' + esc(c.titel) + '</h2>' +
       (c.foto ? '<img class="foto" src="' + c.foto + '" alt="Naturfoto zu Stern ' + n + '" />' : '') +
-      (c.text || []).map(p => '<p>' + esc(p) + '</p>').join('') +
-      (fuer ? '<div class="impuls"><b>✨ Für Dich</b>' + esc(fuer) + '</div>' : '');
+      (c.text || []).map(p => '<p>' + md(p) + '</p>').join('') +
+      (fuer ? '<div class="impuls"><b><svg class="fdstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L62 36 L96 38 L69 59 L79 93 L50 73 L21 93 L31 59 L4 38 L38 36 Z" fill="url(#gold)" stroke="#fff6d8" stroke-width="5" stroke-linejoin="round"/></svg>Für Dich</b>' + md(fuer) + '</div>' : '');
     if (!opened.includes(n)) {
       opened.push(n);
       try { localStorage.setItem(OPENED_KEY, JSON.stringify(opened)); } catch (e) {}
@@ -290,7 +293,7 @@ function closeDlg() { $('#dlg').classList.remove('show'); $('#cardBody').classLi
 function openHello() {
   $('#cardBody').classList.add('gruss');
   $('#cardBody').innerHTML = '<p class="day">YMA UNIVERSE</p><h2 id="dlgTitle">' + esc(BEGRUESSUNG.titel || '') + '</h2>' +
-    (BEGRUESSUNG.text || []).map(p => '<p>' + esc(p).replace(/^(24 kleine Sterne,?)/, '<strong>$1</strong>') + '</p>').join('');
+    (BEGRUESSUNG.text || []).map(p => '<p>' + md(p).replace(/^(24 kleine Sterne,?)/, '<strong>$1</strong>') + '</p>').join('');
   showCard();
   try { localStorage.setItem('yma-universe-hello', '1'); } catch (e) {}
 }
