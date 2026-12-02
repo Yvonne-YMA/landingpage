@@ -27,7 +27,11 @@ for(const [i,s] of sterne.entries()){
   if(!im) throw new Error("Für die Fotos wird ImageMagick benötigt (magick oder convert).");
   const out=path.join(tmp,"f"+(i+1)+".jpg");
   const crop=s.fotoAusschnitt?["-crop",s.fotoAusschnitt,"+repage"]:[]; delete s.fotoAusschnitt;
-  cp.execFileSync(im,[src,"-auto-orient",...crop,"-resize","720x480^","-gravity","center","-extent","720x480","-strip","-interlace","Plane","-quality","80",out]);
+  // Bildformat im Stern: 3/2 (Standard) oder 4/3 (zeigt mehr vom Foto). Leicht nachgeschärft,
+  // damit das Foto im Stern und in der Vollbildansicht klar wirkt.
+  const fmt=s.fotoFormat==="4/3"?"4/3":"3/2"; if(fmt==="3/2") delete s.fotoFormat;
+  const dim=fmt==="4/3"?"960x720":"960x640";
+  cp.execFileSync(im,[src,"-auto-orient",...crop,"-resize",dim+"^","-gravity","center","-extent",dim,"-unsharp","0x0.6+0.6+0.01","-strip","-sampling-factor","4:2:0","-interlace","Plane","-quality","78",out]);
   const b=fs.readFileSync(out); kb+=b.length/1024;
   s.foto="data:image/jpeg;base64,"+b.toString("base64");
 }
@@ -46,20 +50,25 @@ npx --yes staticrypt@3.5.4 "$TMP/index.html" \
   --template-error "Das Passwort stimmt leider nicht." \
   --template-toggle-show "Passwort anzeigen" --template-toggle-hide "Passwort verbergen" \
   --template-color-primary "#db5a90" --template-color-secondary "#141f3d"
-# Optional: zweites Passwort (z. B. für Freundinnen oder Presse). Beide öffnen denselben Kalender.
+# Optional: zweites Passwort. Damit die Seite nicht doppelt so groß wird, verschlüsselt das
+# zweite Passwort nur den (gehashten) Schlüssel des ersten – beide öffnen denselben Kalender.
 if [ -n "${STATICRYPT_PASSWORD_2:-}" ]; then
-  STATICRYPT_PASSWORD="$STATICRYPT_PASSWORD_2" npx --yes staticrypt@3.5.4 "$TMP/index.html" \
+  H1=$(npx --yes staticrypt@3.5.4 "$TMP/index.html" -c .staticrypt.json -d "$TMP/share" --short \
+        --share "https://yma.one/universe/" | grep -o 'staticrypt_pwd=[0-9a-f]*' | cut -d= -f2)
+  [ -n "$H1" ] || { echo "Schlüssel für Passwort 1 nicht ermittelt" >&2; exit 1; }
+  printf '%s' "$H1" > "$TMP/key.html"
+  STATICRYPT_PASSWORD="$STATICRYPT_PASSWORD_2" npx --yes staticrypt@3.5.4 "$TMP/key.html" \
     -c .staticrypt.json -d "$TMP/out2" --short --remember 90 -t passwort-vorlage.html >/dev/null
   node -e '
 const fs=require("fs"); const [a,b]=process.argv.slice(1);
 let A=fs.readFileSync(a,"utf8"); const B=fs.readFileSync(b,"utf8");
 const re=/"staticryptEncryptedMsgUniqueVariableName":"([0-9a-f]+)"/;
-const m2=B.match(re); if(!m2) throw new Error("Zweite Verschlüsselung nicht gefunden");
+const m2=B.match(re); if(!m2) throw new Error("Schlüssel für Passwort 2 nicht gefunden");
 const call="const result = await decode(\n            staticryptEncryptedMsgUniqueVariableName,\n            hashedPassword,\n            staticryptSaltUniqueVariableName\n        );";
 if(A.split(call).length!==2) throw new Error("Entschlüsselung im Template nicht gefunden");
-A=A.replace(call, call.replace("const result","let result")+"\n        if (!result.success) { result = await decode(\""+m2[1]+"\", hashedPassword, staticryptSaltUniqueVariableName); }");
+A=A.replace(call, call.replace("const result","let result")+"\n        if (!result.success) { const k = await decode(\""+m2[1]+"\", hashedPassword, staticryptSaltUniqueVariableName); if (k.success) { result = await decode(staticryptEncryptedMsgUniqueVariableName, k.decoded.trim(), staticryptSaltUniqueVariableName); } }");
 fs.writeFileSync(a,A); console.log("Zweites Passwort eingebaut");
-' "$TMP/out/index.html" "$TMP/out2/index.html"
+' "$TMP/out/index.html" "$TMP/out2/key.html"
 fi
 mkdir -p ../public/universe
 cp "$TMP/out/index.html" ../public/universe/index.html
