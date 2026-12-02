@@ -256,7 +256,7 @@ function render() {
     max === 0 ? 'Am 1. Dezember 2026<br class="br-m"> leuchtet Dein erster Stern auf.'
     : max >= 24 ? 'Nun leuchten alle 24 Sterne für Dich.'
     : 'Heute leuchtet Stern ' + max + ' für Dich.';
-  const weiter = TOUCH ? 'Im geöffneten Stern kannst Du scrollen und\u00a0zum\u00a0Lesen auch mit zwei Fingern\u00a0vergrößern.' : 'Im geöffneten Stern kannst Du scrollen, um alles zu lesen.';
+  const weiter = TOUCH ? 'Im geöffneten Stern kannst Du scrollen und\u00a0zum\u00a0Lesen auch mit zwei Fingern\u00a0vergrößern.' : 'Im geöffneten Stern kannst Du scrollen<br>und\u00a0zum\u00a0Lesen auch vergrößern (Strg\u00a0+ oder\u00a0⌘\u00a0+).';
   $('#legend').innerHTML =
     max === 0 ? ''
     : (max >= 24 ? (TOUCH ? 'Tippe' : 'Klicke') + ' Deine Sterne gern immer wieder an.'
