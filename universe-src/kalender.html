@@ -104,6 +104,15 @@
   .card .impuls{margin-top:1.1em;font-size:clamp(.74rem,3vw,.88rem);line-height:1.5;color:#c0467c;white-space:pre-line;padding:0 7%;}
   .card .impuls b{display:block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px;}
   .card .content strong{font-weight:600;}
+  /* Desktop: Stern ist groß (600px), Schrift etwas größer für bessere Lesbarkeit */
+  @media(min-width:700px) and (hover:hover){
+    .card p{font-size:1.04rem;}
+    .card .content.gruss p{font-size:1rem;}
+    .card .impuls{font-size:1rem;}
+    .card .impuls b{font-size:.72rem;}
+    .card h2{font-size:1.75rem;}
+    .card .day{font-size:.84rem;}
+  }
   @media(max-width:600px){ .card br.bd{display:none;} }
   @media(min-width:601px){ .card br.bh{display:none;} }
   .zoom{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,30,.92);cursor:zoom-out;}
