@@ -10,6 +10,7 @@
   "lang": "de",
   "icons": [
     { "src": "/universe/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "/universe/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    { "src": "/universe/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/universe/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
