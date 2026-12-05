@@ -115,7 +115,8 @@
   }
   /* {L} am Absatzanfang: Zeilen linksbündig untereinander, Block mittig; Umbrüche eingerückt */
   .card p.links{display:table;margin-left:auto;margin-right:auto;text-align:left;}
-  .card p.links .ln{display:block;padding-left:1.1em;text-indent:-1.1em;}
+  .card p.links .ln{display:block;padding-left:1.25em;text-indent:-1.25em;}
+  .card p.links .ini{display:inline-block;width:1.25em;text-indent:0;}
   @media(max-width:600px){ .card br.bd{display:none;} }
   @media(min-width:601px){ .card br.bh{display:none;} }
   .zoom{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,30,.92);cursor:zoom-out;}
@@ -293,7 +294,7 @@ function openStar(n, available) {
     const fuer = c.fuerDich || c.impuls;
     body.innerHTML = head(n) + '<h2 id="dlgTitle">' + esc(c.titel).replace(/fi/g, 'f<span class="fi">i</span>') + '</h2>' +
       (c.foto ? '<img class="foto"' + (c.fotoFormat === '4/3' ? ' style="aspect-ratio:4/3;width:74%"' : '') + ' src="' + c.foto + '" alt="Naturfoto zu Stern ' + n + '" />' : '') +
-      (c.text || []).map(p => p.startsWith('{L}') ? '<p class="links">' + md(p.slice(3)).split('\n').map(l => '<span class="ln">' + l + '</span>').join('') + '</p>' : '<p>' + md(p) + '</p>').join('') +
+      (c.text || []).map(p => p.startsWith('{L}') ? '<p class="links">' + md(p.slice(3)).split('\n').map(l => '<span class="ln">' + l.replace(/^<strong>(.)<\/strong>\s?/, '<strong class="ini">$1</strong>') + '</span>').join('') + '</p>' : '<p>' + md(p) + '</p>').join('') +
       (fuer ? '<div class="impuls"><b>Für Dich</b>' + md(fuer) + '</div>' : '');
     if (!opened.includes(n)) {
       opened.push(n);
