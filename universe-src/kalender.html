@@ -122,6 +122,8 @@
   .zoom{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,12,30,.92);cursor:zoom-out;}
   .zoom.show{display:flex;animation:fade .25s ease;}
   .zoom img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
+  /* Einfacher Bildschutz: kein "Bild speichern" per Rechtsklick/langem Antippen, kein Ziehen */
+  .card .foto,.zoom img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
   .hello{margin-top:14px;border:0;background:none;color:var(--gold2);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
   .close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;
          background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;cursor:pointer;z-index:11;}
@@ -382,6 +384,10 @@ document.addEventListener('keydown', e => {
     try { localStorage.setItem('yma-universe-a2hs', '1'); } catch (e) {}
   });
 })();
+
+/* Einfacher Bildschutz (Screenshots bleiben technisch immer möglich) */
+document.addEventListener('contextmenu', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
+document.addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 
 render();
 </script>
