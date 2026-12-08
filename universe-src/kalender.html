@@ -123,6 +123,7 @@
   .zoom.show{display:flex;animation:fade .25s ease;}
   .zoom img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5);}
   /* Einfacher Bildschutz: kein "Bild speichern" per Rechtsklick/langem Antippen, kein Ziehen */
+  .card .fotowrap{position:relative;}
   .card .foto,.zoom img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
   .hello{margin-top:14px;border:0;background:none;color:var(--gold2);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
   .close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;
@@ -273,11 +274,11 @@ function render() {
     max === 0 ? 'Am 1. Dezember 2026<br class="br-m"> leuchtet Dein erster Stern auf.'
     : max >= 24 ? 'Nun leuchten alle 24 Sterne für Dich.'
     : 'Heute leuchtet Stern ' + max + ' für Dich.';
-  const weiter = TOUCH ? 'Im geöffneten Stern kannst Du scrollen und\u00a0zum\u00a0Lesen auch mit zwei Fingern\u00a0vergrößern.' : 'Im geöffneten Stern kannst Du scrollen<br>und\u00a0zum\u00a0Lesen auch vergrößern (Strg\u00a0+ oder\u00a0⌘\u00a0+).';
+  const weiter = TOUCH ? 'Im geöffneten Stern kannst Du scrollen &\u00a0zum\u00a0Lesen auch mit zwei Fingern\u00a0vergrößern.' : 'Im geöffneten Stern kannst Du scrollen<br>&\u00a0zum\u00a0Lesen auch vergrößern (Strg\u00a0+ oder\u00a0⌘\u00a0+).';
   $('#legend').innerHTML =
     max === 0 ? ''
     : (max >= 24 ? (TOUCH ? 'Tippe' : 'Klicke') + ' Deine Sterne gern immer wieder an.'
-    : (TOUCH ? 'Tippe' : 'Klicke') + ' auf einen leuchtenden Stern, um\u00a0ihn\u00a0zu\u00a0öffnen.') + '<br>' + weiter;
+    : (TOUCH ? 'Tippe' : 'Klicke') + ' auf einen leuchtenden Stern, um\u00a0ihn\u00a0zu\u00a0öffnen.') + '<br>' + weiter + '<br>' + 'Du möchtest ein Foto groß sehen? Dann\u00a0' + (TOUCH ? 'tipp' : 'klick') + '\u00a0es\u00a0einfach\u00a0an.';
 }
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(render, 150); });
 
