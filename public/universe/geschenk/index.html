@@ -64,6 +64,7 @@
   .card li{position:relative;padding-left:7mm;margin-bottom:2.3mm;font-size:8.6pt;line-height:1.45;counter-increment:s}
   .card li::before{content:counter(s);position:absolute;left:0;top:.2mm;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--gold);
         color:#3a2a10;font-size:7pt;font-weight:600;display:grid;place-items:center}
+  .card .mstar{color:#e3b95f;text-shadow:0 0 1.4mm rgba(246,217,138,.9);font-size:1.05em;}
   .card li b{color:var(--blue)}
   .card .pw{display:block;width:100%;border-bottom:.3mm solid #c9b98f;min-height:6.5mm;font-size:11pt;font-weight:600;color:#1d2433;padding-top:1mm;letter-spacing:.04em}
   .card .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;font-size:7.5pt;color:var(--mut)}
@@ -125,7 +126,7 @@
           <ol>
             <li>Rufe <b>yma.one/universe</b> auf.</li>
             <li>Gib Dein Passwort ein: <span class="pw" id="cPw"></span></li>
-            <li>Und dann warten sie schon auf Dich. Öffne jeden Tag einen&nbsp;Stern, der Reihe nach oder nach Gefühl, ganz so, wie es für Dich stimmig&nbsp;ist.</li>
+            <li>Und dann warten sie schon auf Dich <span class="mstar">★</span><br>Öffne jeden Tag einen&nbsp;Stern, der Reihe nach oder nach Gefühl, ganz so, wie es für Dich stimmig&nbsp;ist.</li>
           </ol>
           <div class="foot"><span>yma.one</span><span class="logo"><img src="/images/logo.svg" alt="yma"><i>your mindful alignment</i></span></div>
         </div>
