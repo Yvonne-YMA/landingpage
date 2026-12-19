@@ -126,6 +126,14 @@
   .card .fotowrap{position:relative;}
   .card .foto,.zoom img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;}
   .hello{margin-top:14px;border:0;background:none;color:var(--gold2);font:inherit;font-size:.86rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+  /* Ausklang: Knopf unter der Begrüßung; vor dem Öffnungstag verschlossen (gedämpft) */
+  .bye{display:block;margin:10px auto 0;}
+  .bye[hidden]{display:none;}
+  .bye.zu{color:var(--mut);text-decoration:none;}
+  .gst{color:var(--gold);text-shadow:0 0 6px rgba(246,217,138,.7);}
+  .card .nachklang{margin:1.3em 0 0;font-family:var(--disp);font-style:italic;font-size:clamp(.86rem,3.5vw,1.02rem);color:#284a7a;}
+  .card .nachklang .gst{color:#d4a02f;text-shadow:0 0 6px rgba(240,190,80,.55);font-style:normal;}
+  .card button.nachklang{display:block;margin-left:auto;margin-right:auto;border:0;background:none;padding:0;cursor:pointer;}
   .close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;
          background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;cursor:pointer;z-index:11;}
 
@@ -142,8 +150,8 @@
   @media (hover:hover){ .a2hs{display:none!important;} }
   @media (hover:hover) and (min-width:960px){
     main{max-width:1240px;display:grid;grid-template-columns:minmax(320px,1fr) auto;column-gap:40px;align-items:center;
-         grid-template-areas:". stars" "h1 stars" "sub stars" "tag stars" "status stars" "legend stars" "hello stars" ". stars";
-         grid-template-rows:1fr auto auto auto auto auto auto 1fr;padding-top:34px;padding-bottom:0;}
+         grid-template-areas:". stars" "h1 stars" "sub stars" "tag stars" "status stars" "legend stars" "hello stars" "bye stars" ". stars";
+         grid-template-rows:1fr auto auto auto auto auto auto auto 1fr;padding-top:34px;padding-bottom:0;}
     main h1{grid-area:h1;}
     main .sub{grid-area:sub;line-height:1.2;}
     main .tag{grid-area:tag;}
@@ -151,6 +159,7 @@
     main .stars{grid-area:stars;width:min(660px, calc(100vh - 185px));max-width:none;margin:8px 0 0;}
     main .legend{grid-area:legend;margin-top:14px;}
     main .hello{grid-area:hello;}
+    main .bye{grid-area:bye;margin:10px auto 0;}
     footer{padding-top:24px;padding-bottom:6px;}
   }
   footer .legal-links{display:inline-block;margin-top:8px;font-size:.72rem;line-height:1.8;}
@@ -184,6 +193,7 @@
   <div class="stars" id="stars"></div>
   <p class="legend" id="legend"></p>
   <button class="hello" id="hello" hidden>Deine Begrüßung noch einmal lesen</button>
+  <button class="hello bye" id="bye" hidden></button>
 
   <div class="a2hs" id="a2hs" hidden>
     <button class="x" id="a2hsClose" aria-label="Hinweis schließen">×</button>
@@ -213,6 +223,8 @@ const DATEN = /*INHALTE*/[];
 /* Aufbau: { begruessung: {titel, text[]}, sterne: [24 × {titel, text[], fuerDich, foto}] } */
 const INHALTE = Array.isArray(DATEN) ? DATEN : (DATEN.sterne || []);
 const BEGRUESSUNG = Array.isArray(DATEN) ? null : DATEN.begruessung;
+/* Ausklang (optional): {ab, kopf, titel, text[], knopf[vorher, offen], geduld, hinweis[vorher, offen], status[vorher, offen]} */
+const AUSKLANG = Array.isArray(DATEN) ? null : DATEN.ausklang;
 
 /* Reihenfolge der Sterne im Raster (bewusst gemischt, wie ein Sternenhimmel) */
 const ORDER = [7,1,18,12,3,22, 15,9,24,5,20,2, 11,17,4,13,8,21, 6,23,10,16,19,14];
@@ -237,6 +249,8 @@ function unlockedUpTo() {
   if (t.month <= 10 && !(TESTMODUS && new URLSearchParams(location.search).get('tag')) && new Date().getFullYear() > 2026) return 24; // ab Januar: alle bleiben offen
   return 0;                         // vor Dezember
 }
+function ausklangOffen() { const t = today(); return t.month === 11 ? t.day >= ((AUSKLANG && AUSKLANG.ab) || 25) : unlockedUpTo() === 24; }
+function zweig(a) { return Array.isArray(a) ? (a[ausklangOffen() ? 1 : 0] || '') : (a || ''); }
 
 /* Anordnung: Sonne in der Mitte, zwei Sternenringe */
 function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
@@ -272,7 +286,7 @@ function render() {
   });
   $('#status').innerHTML =
     max === 0 ? 'Am 1. Dezember 2026<br class="br-m"> leuchtet Dein erster Stern auf.'
-    : max >= 24 ? 'Nun leuchten alle 24 Sterne für Dich.'
+    : max >= 24 ? (AUSKLANG && AUSKLANG.status ? esc(zweig(AUSKLANG.status)).replace(/\n/g, '<br>') : 'Nun leuchten alle 24 Sterne für Dich.')
     : 'Heute leuchtet Stern ' + max + ' für Dich.';
   const weiter = TOUCH ? 'Im geöffneten Stern kannst Du scrollen &\u00a0zum\u00a0Lesen auch mit zwei Fingern\u00a0vergrößern.' : 'Im geöffneten Stern kannst Du scrollen<br>&\u00a0zum\u00a0Lesen auch vergrößern (Strg\u00a0+ oder\u00a0⌘\u00a0+).';
   $('#legend').innerHTML =
@@ -298,7 +312,8 @@ function openStar(n, available) {
     body.innerHTML = head(n) + '<h2 id="dlgTitle">' + esc(c.titel).replace(/fi/g, 'f<span class="fi">i</span>') + '</h2>' +
       (c.foto ? '<img class="foto"' + (c.fotoFormat === '4/3' ? ' style="aspect-ratio:4/3;width:74%"' : '') + ' src="' + c.foto + '" alt="Naturfoto zu Stern ' + n + '" />' : '') +
       (c.text || []).map(p => p.startsWith('{L}') ? '<p class="links">' + md(p.slice(3)).split('\n').map(l => '<span class="ln">' + l.replace(/^<strong>(.)<\/strong>\s?/, '<strong class="ini">$1</strong>') + '</span>').join('') + '</p>' : '<p>' + md(p) + '</p>').join('') +
-      (fuer ? '<div class="impuls"><b>Für Dich</b>' + md(fuer) + '</div>' : '');
+      (fuer ? '<div class="impuls"><b>Für Dich</b>' + md(fuer) + '</div>' : '') +
+      (n === 24 && AUSKLANG && AUSKLANG.hinweis ? (ausklangOffen() ? '<button class="nachklang zumausklang">' : '<p class="nachklang">') + stern(md(zweig(AUSKLANG.hinweis))) + (ausklangOffen() ? '</button>' : '</p>') : '');
     if (!opened.includes(n)) {
       opened.push(n);
       try { localStorage.setItem(OPENED_KEY, JSON.stringify(opened)); } catch (e) {}
@@ -325,12 +340,39 @@ function openHello() {
   showCard();
   try { localStorage.setItem('yma-universe-hello', '1'); } catch (e) {}
 }
+function stern(h) { return h.replace(/★/g, '<span class="gst">★</span>'); }
+/* Ausklang: vor dem Öffnungstag ein Geduld-Hinweis, danach die Karte (wie die Begrüßung) */
+function openBye() {
+  const body = $('#cardBody'), ab = (AUSKLANG.ab || 25) + '.12.';
+  if (!ausklangOffen()) {
+    body.classList.remove('gruss');
+    body.innerHTML = '<p class="day">' + ab + '</p><h2 id="dlgTitle">Noch ein bisschen Geduld</h2><p>' + md(AUSKLANG.geduld || '') + '</p>';
+  } else {
+    body.classList.add('gruss');
+    body.innerHTML = '<p class="day">' + esc(AUSKLANG.kopf || 'YMA UNIVERSE') + '</p><h2 id="dlgTitle">' + esc(AUSKLANG.titel || '') + '</h2>' +
+      (AUSKLANG.text || []).map(p => '<p>' + md(p) + '</p>').join('');
+    try { localStorage.setItem('yma-universe-bye', '1'); } catch (e) {}
+  }
+  showCard();
+}
+$('#cardBody').addEventListener('click', e => { if (e.target.closest('.zumausklang')) openBye(); });
+let helloAuto = false;
 if (BEGRUESSUNG) {
   $('#hello').hidden = false;
   $('#hello').addEventListener('click', openHello);
   let seen = false;
   try { seen = localStorage.getItem('yma-universe-hello') === '1'; } catch (e) {}
-  if (!seen) setTimeout(openHello, 600);
+  if (!seen) { helloAuto = true; setTimeout(openHello, 600); }
+}
+if (AUSKLANG) {
+  const bye = $('#bye'), offen = ausklangOffen();
+  bye.hidden = false; bye.classList.toggle('zu', !offen);
+  bye.innerHTML = stern(md(zweig(AUSKLANG.knopf)));
+  bye.addEventListener('click', openBye);
+  let byeSeen = false;
+  try { byeSeen = localStorage.getItem('yma-universe-bye') === '1'; } catch (e) {}
+  /* ab dem Öffnungstag einmal von selbst – aber nicht gleichzeitig mit der Begrüßung */
+  if (offen && !byeSeen && !helloAuto) setTimeout(openBye, 600);
 }
 
 /* Foto groß ansehen */
