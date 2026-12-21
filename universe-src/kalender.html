@@ -134,6 +134,8 @@
   .card .nachklang{margin:1.3em 0 0;font-family:var(--disp);font-style:italic;font-size:clamp(.86rem,3.5vw,1.02rem);color:#284a7a;}
   .card .nachklang .gst{color:#d4a02f;text-shadow:0 0 6px rgba(240,190,80,.55);font-style:normal;}
   .card button.nachklang{display:block;margin-left:auto;margin-right:auto;border:0;background:none;padding:0;cursor:pointer;}
+  /* Ausklang: Absatz nur aus „★“ = kleiner goldener Trenner */
+  .card p.trenner{margin:.9em 0 1em;font-size:1.05em;}
   .close{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;width:42px;height:42px;border-radius:50%;border:0;
          background:rgba(255,255,255,.14);color:#fff;font-size:1.5rem;cursor:pointer;z-index:11;}
 
@@ -223,7 +225,7 @@ const DATEN = /*INHALTE*/[];
 /* Aufbau: { begruessung: {titel, text[]}, sterne: [24 × {titel, text[], fuerDich, foto}] } */
 const INHALTE = Array.isArray(DATEN) ? DATEN : (DATEN.sterne || []);
 const BEGRUESSUNG = Array.isArray(DATEN) ? null : DATEN.begruessung;
-/* Ausklang (optional): {ab, kopf, titel, text[], knopf[vorher, offen], geduld, hinweis[vorher, offen], status[vorher, offen]} */
+/* Ausklang (optional): {ab, kopf, titel, foto, text[], knopf[vorher, offen], geduld, hinweis[vorher, offen], status[vorher, offen]} */
 const AUSKLANG = Array.isArray(DATEN) ? null : DATEN.ausklang;
 
 /* Reihenfolge der Sterne im Raster (bewusst gemischt, wie ein Sternenhimmel) */
@@ -350,7 +352,8 @@ function openBye() {
   } else {
     body.classList.add('gruss');
     body.innerHTML = '<p class="day">' + esc(AUSKLANG.kopf || 'YMA UNIVERSE') + '</p><h2 id="dlgTitle">' + esc(AUSKLANG.titel || '') + '</h2>' +
-      (AUSKLANG.text || []).map(p => '<p>' + md(p) + '</p>').join('');
+      (AUSKLANG.foto ? '<img class="foto" src="' + AUSKLANG.foto + '" alt="Foto zum Ausklang" />' : '') +
+      (AUSKLANG.text || []).map(p => p.trim() === '★' ? '<p class="trenner">' + stern('★') + '</p>' : '<p>' + stern(md(p)) + '</p>').join('');
     try { localStorage.setItem('yma-universe-bye', '1'); } catch (e) {}
   }
   showCard();

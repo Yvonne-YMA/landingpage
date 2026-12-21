@@ -20,12 +20,15 @@ let data=JSON.parse(fs.readFileSync(inhalte,"utf8"));
 const sterne=Array.isArray(data)?data:data.sterne;
 if(!sterne||sterne.length!==24) throw new Error("Es müssen genau 24 Sterne sein, gefunden: "+(sterne?sterne.length:0));
 let kb=0;
-for(const [i,s] of sterne.entries()){
-  if(!s.foto) continue;
+// Bettet ein Foto ein (Stern oder Ausklang). Bereits eingebettete Fotos ("data:…",
+// z. B. aus der Live-Seite wiederhergestellt) bleiben unverändert.
+function einbetten(s, name, datei){
+  if(!s.foto) return;
+  if(String(s.foto).startsWith("data:")){ delete s.fotoAusschnitt; return; }
   const src=path.join("fotos",s.foto);
-  if(!fs.existsSync(src)){ console.warn("Hinweis: Foto fehlt für Stern "+(i+1)+": "+src); delete s.foto; continue; }
+  if(!fs.existsSync(src)){ console.warn("Hinweis: Foto fehlt für "+name+": "+src); delete s.foto; return; }
   if(!im) throw new Error("Für die Fotos wird ImageMagick benötigt (magick oder convert).");
-  const out=path.join(tmp,"f"+(i+1)+".jpg");
+  const out=path.join(tmp,datei+".jpg");
   const crop=s.fotoAusschnitt?["-crop",s.fotoAusschnitt,"+repage"]:[]; delete s.fotoAusschnitt;
   // Bildformat im Stern: 3/2 (Standard) oder 4/3 (zeigt mehr vom Foto). Leicht nachgeschärft,
   // damit das Foto im Stern und in der Vollbildansicht klar wirkt.
@@ -35,6 +38,8 @@ for(const [i,s] of sterne.entries()){
   const b=fs.readFileSync(out); kb+=b.length/1024;
   s.foto="data:image/jpeg;base64,"+b.toString("base64");
 }
+for(const [i,s] of sterne.entries()) einbetten(s,"Stern "+(i+1),"f"+(i+1));
+if(!Array.isArray(data)&&data.ausklang) einbetten(data.ausklang,"Ausklang","fa");
 if(kb) console.log("Fotos eingebettet: "+Math.round(kb)+" KB");
 const html2 = process.env.TESTMODUS==="1" ? html.replace("/*TESTMODUS*/false","true") : html;
 fs.writeFileSync(tmp+"/index.html", html2.replace("/*INHALTE*/[]", JSON.stringify(data).replace(/</g,"\\u003c")));
