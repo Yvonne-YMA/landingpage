@@ -24,7 +24,7 @@ rep = [
         <a href="%s" class="btn">Sag mir Bescheid&nbsp;♡</a>
         <p class="uni-avail">wenn es Neues im<br>yma universe gibt</p>''' % MAIL),
  ('<p class="uni-claim">Im vollen Advent &amp; darüber&nbsp;hinaus: jeden Tag ein Moment nur&nbsp;für&nbsp;Dich.</p>',
-  '<p class="uni-claim">Danke für diesen wundervollen &amp; leuchtenden&nbsp;Advent.</p>'),
+  '<p class="uni-claim">Was für ein wundervoller &amp; leuchtender&nbsp;Advent.</p>'),
  ('<p><strong>Bis Heiligabend öffnet sich jeden Tag ein neuer Stern für Dich.<br class="ab-br"> Alle bisherigen kannst Du sofort&nbsp;entdecken.</strong></p>',
   '<p><strong>Die Buchung für 2026 ist geschlossen.<br class="ab-br"> Wer dabei ist, kann alle Sterne noch ganz in Ruhe, im eigenen Tempo bis zum 27.01.2027&nbsp;öffnen.</strong></p>'),
  ('<a href="/universe/geschenk/" class="gift">Sterne verschenken →</a>\n        <a href="%s" target="_blank" rel="noopener" class="btn plan-cta-mobile">Jetzt buchen&nbsp;♡</a>\n        <p class="ust-note">* Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</p>' % STRIPE,
