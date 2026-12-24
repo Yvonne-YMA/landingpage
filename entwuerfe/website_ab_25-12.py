@@ -7,7 +7,7 @@ src, dst = sys.argv[1], sys.argv[2]
 h = open(src, encoding='utf-8').read()
 STRIPE = 'https://buy.stripe.com/14AcN766I73ycig8HwbII03'
 MAIL = ('mailto:yvonne@yma.one?subject=yma%20universe%20%E2%80%93%20sag%20mir%20Bescheid'
-        '&amp;body=Liebe%20Yvonne%2C%20bitte%20sag%20mir%20Bescheid%2C%20wenn%20es%20Neues%20im%20yma%20universe%20gibt.')
+        '&amp;body=Liebe%20Yvonne%2C%0D%0A%0D%0Abitte%20sag%20mir%20Bescheid%2C%20wenn%20es%20Neues%20im%20yma%20universe%20gibt.%0D%0A%0D%0ADankesch%C3%B6n%20%26%20liebe%20Gr%C3%BC%C3%9Fe%0D%0A')
 rep = [
  ('<span class="kick">Neu im Advent</span>', '<span class="kick">Advent 2026</span>'),
  ('''          <span class="price-kick">Dein Geschenk an Dich</span>
@@ -22,7 +22,7 @@ rep = [
           <span class="price-once">für 24 besondere<br>Leuchtmomente</span>
         </div>
         <a href="%s" class="btn">Sag mir Bescheid&nbsp;♡</a>
-        <p class="uni-avail">wenn es Neues im<br>yma universe gibt</p>''' % MAIL),
+        <p class="uni-avail">wenn es Neues im<br><strong>yma universe</strong> gibt</p>''' % MAIL),
  ('<p class="uni-claim">Im vollen Advent &amp; darüber&nbsp;hinaus: jeden Tag ein Moment nur&nbsp;für&nbsp;Dich.</p>',
   '<p class="uni-claim">Was für ein wundervoller &amp; leuchtender&nbsp;Advent.</p>'),
  ('<p><strong>Bis Heiligabend öffnet sich jeden Tag ein neuer Stern für Dich.<br class="ab-br"> Alle bisherigen kannst Du sofort&nbsp;entdecken.</strong></p>',
