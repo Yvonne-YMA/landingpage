@@ -203,6 +203,11 @@
   .approach{background:linear-gradient(180deg,var(--soft-teal) 0%,#ffffff 100%);}
   .approach .head{text-align:center;max-width:600px;margin:0 auto 72px;}
   .approach .head h2{font-size:clamp(2rem,4vw,3rem);margin-top:14px;}
+  .approach .head h2 .em{font-style:italic;color:var(--pink);}
+  .approach .head .sub{color:var(--mut);font-size:1.05rem;margin-top:14px;}
+  .approach .w{display:block;font-size:.66rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;color:var(--navy);}
+  .jstep:nth-child(1) .w{color:var(--blue);} .jstep:nth-child(2) .w{color:var(--turq-d);} .jstep:nth-child(3) .w{color:var(--pink);}
+  .jcta .w{margin-bottom:18px;}
   .journey{position:relative;display:grid;grid-template-columns:1fr;gap:46px;max-width:980px;margin:0 auto;}
   @media(min-width:860px){
     .journey{grid-template-columns:repeat(3,1fr);gap:22px;}
@@ -431,7 +436,7 @@
     <a href="#top" class="brand" aria-label="yma – your mindful alignment"><img class="logo" src="images/yma_logo.svg" alt="yma" /><span class="brand-tag">your mindful alignment</span></a>
     <nav class="main">
       <a href="#themen">Für Dich</a>
-      <a href="#weg">Mein Ansatz</a>
+      <a href="#weg">Dein Anker</a>
       <a href="#ueber">Meine Motivation</a>
       <a href="#begleitung">Dein Weg</a>
       <a href="#universe-angebot" class="nav-uni"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 L62 36 L96 38 L69 59 L79 93 L50 73 L21 93 L31 59 L4 38 L38 36 Z" fill="#f1c24f"/></svg>yma universe</a>
@@ -512,17 +517,20 @@
 <section class="approach" id="weg">
   <div class="wrap">
     <div class="head">
-      <span class="kick t">So begleite ich Dich</span>
+      <span class="kick t">Dein Anker</span>
+      <h2>In den <span class="em">Wellen</span></h2>
+      <p class="sub">So begleite ich Dich in ruhigere&nbsp;Gewässer<br class="br-d"> oder bis in den nächsten&nbsp;Hafen&nbsp;…</p>
     </div>
     <div class="journey">
-      <div class="jstep"><h3>Ich glaube <span class="em">an Dich</span></h3><p>von Anfang an und auch dann, wenn Du es selbst gerade nicht kannst.</p></div>
-      <div class="jstep"><h3>Ich halte <span class="em">den Raum</span></h3><p>in dem Du einfach sein darfst, Dich gesehen fühlst und bei Dir ankommen kannst.</p></div>
-      <div class="jstep"><h3>Ich erkenne <span class="em">den Kern</span></h3><p>das, was Dich wirklich bewegt.</p></div>
+      <div class="jstep"><span class="w">Wertschätzung</span><h3>Ich glaube <span class="em">an Dich</span></h3><p>von Anfang an und auch dann, wenn Du es selbst gerade nicht kannst.</p></div>
+      <div class="jstep"><span class="w">Wärme für die Seele</span><h3>Ich halte <span class="em">den Raum</span></h3><p>in dem Du einfach sein darfst, Dich gesehen fühlst und bei Dir ankommen kannst.</p></div>
+      <div class="jstep"><span class="w">Wahrheit auf Augenhöhe</span><h3>Ich erkenne <span class="em">den Kern</span></h3><p>das, was Dich wirklich bewegt, und sage Dir ehrlich, was ich&nbsp;sehe.</p></div>
     </div>
 
     <div class="jcta">
+      <span class="w">Wegbegleiterin</span>
       <p class="jcta-headline">Und ich <em>begleite Dich</em></p>
-      <p class="jcta-body">mit Klarheit &amp; Präsenz in stimmige nächste Schritte.</p>
+      <p class="jcta-body">mit Klarheit, Präsenz &amp; Ruhe in stimmige nächste&nbsp;Schritte.</p>
     </div>
   </div>
 </section>
@@ -738,7 +746,7 @@ if('IntersectionObserver' in window&&sec){new IntersectionObserver(function(e){u
         <h5>Navigation</h5>
         <div class="fl">
           <a href="#themen">Für Dich</a>
-          <a href="#weg">Mein Ansatz</a>
+          <a href="#weg">Dein Anker</a>
           <a href="#ueber">Meine Motivation</a>
           <a href="#begleitung">Dein Weg</a>
           <a href="#universe-angebot">yma universe</a>
